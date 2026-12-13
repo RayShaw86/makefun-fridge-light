@@ -1,12 +1,25 @@
-import os, shutil
-SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),"04-fridge-light.txt")
+"""Your fridge light saw everything at 2 a.m."""
+import os
+
+LINE = (
+    "The fridge light is the only coworker who applauds every time "
+    "I make a bad decision at 2 a.m."
+)
+OUTPUT_DIR = "/output"
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
+
+
+def write_entry():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    return OUTPUT_FILE
+
+
 def main():
-    out="/output/entry.txt"
-    try:
-        os.makedirs("/output",exist_ok=True)
-    except OSError:
-        out=os.path.join("output","entry.txt"); os.makedirs("output",exist_ok=True)
-    shutil.copyfile(SRC,out)
-    print(out)
-if __name__=="__main__":
+    # v2: late-night fridge applause, one line.
+    print(write_entry())
+
+
+if __name__ == "__main__":
     main()
